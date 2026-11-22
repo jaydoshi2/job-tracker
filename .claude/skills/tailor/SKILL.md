@@ -105,6 +105,7 @@ LaTeX: escape `& % $ # _` as `\& \% \$ \# \_`; "~30%" → `$\sim$30\%`.
 - Keep the base file's LaTeX wrapper and `space`; only the course list changes.
 - If the page spills to two pages, comment out the least relevant bullet, not the coursework.
 - Record the chosen courses and why in `changes.md` under "Coursework".
+- not every place relevant coursework is needed "ONLY ADD WHEN IT'S NEEDED" and if the JD doesn't ask for it, don't add it. Only add relevant coursework when it is needed and when the JD asks for it.
 
 Record every change as you go (before, after, why, rule) for Step 8. 
 
