@@ -122,6 +122,24 @@ python3 scripts/lint_bullets.py <LINT TARGET printed by build> --pdf
 - Missing-number warnings → fix only if my files have the number.
 Never change margins, font size or spacing.
 
+### Step 6b: Visual review (one look, fix only if needed)
+Once build + lint are clean, render the page and look at it once:
+```
+pdftoppm -png -r 110 $APP/resume.pdf <scratchpad>/resume_review
+```
+Read the PNG and check only for these defects:
+- **Phantom gap:** an unusually large blank space after a bullet. The bullet runs right to
+  the margin and pushes its trailing `\vspace` onto an empty line. Fix by trimming 2–4 words.
+- **Heading collision:** a project/experience heading whose tech list runs into or past the
+  date. Fix by dropping the least JD-relevant tech from that heading.
+- **Uneven spacing:** one section's gaps clearly differ from the others. Fix that section only.
+- **Underfilled page:** visible empty space at the bottom (more than about one bullet line).
+  Fill it from the bank (Tweak 1).
+
+If none of these show up, move on: don't re-render or second-guess, to save tokens. If you
+fixed something, rebuild + lint, then re-render once to confirm (max 2 review rounds). Log
+any fixes in `changes.md` under "Layout fixes".
+
 ## Step 7: Re-score
 Same as Step 4 on `$APP/resume.tex` → ATS_AFTER. If it dropped, recheck your edits.
 
