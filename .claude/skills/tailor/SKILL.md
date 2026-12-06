@@ -61,6 +61,13 @@ the number of Experience entries.
 - Most JD-relevant bullet first in each entry.
 - Swap in a bank bullet for the same employer/project when it fits better.
 - Reword to the JD's vocabulary only when it describes the same real work.
+- You may rewrite a bullet's wording freely (not just swap single words) to satisfy the
+  rules: one line, strong varied verbs, JD keywords, no phantom gap. The rewrite must keep
+  the same facts and numbers from the bank, read as natural English, and make sense to
+  someone who knows the real work. If it stops making sense, keep the original wording.
+- Outside feedback (another AI's or a person's review) is suggestions, not facts: apply a
+  suggested wording only when the bank backs every claim in it (e.g. drop "automated
+  failover" if the bank only says "failover"), and list rejected suggestions in changes.md.
 - Remove a bullet by commenting it out with `% ` (and its paired `\vspace` line).
 - 2–4 bullets per Experience entry, 3–4 per project.
 - Don't leave anything as gaps if required information is missing in your files. Writing records, logging and pushing. Try to create a new bullet from the bank that fills the gap, and it's factually correct with the Project/Experience context. Don't keep the bottom empty; always fill it with relevant content from the bank. Use all the space available.
@@ -86,7 +93,7 @@ missing required skills as Gaps; an honest 72 beats a fabricated 95) · estimate
 keyword-stuff. When files disagree on a fact, use the base file's version and list it under
 "Fix in your files".
 LaTeX: escape `& % $ # _` as `\& \% \$ \# \_`; "~30%" → `$\sim$30\%`.
-**Tweak 4: Relevant Coursework** (Education, do this every time without being asked)
+**Tweak 4: Relevant Coursework** (Education; OPTIONAL)
 - Source: the `	extbf{Relevant Coursework:}` list in `resumes/projects_bank.tex`, plus any
   course already named in the base file's coursework line. Copy exact names; never invent
   or rename a course.
@@ -100,12 +107,15 @@ LaTeX: escape `& % $ # _` as `\& \% \$ \# \_`; "~30%" → `$\sim$30\%`.
 - Skip general-education courses (Sociology, Geography, Microeconomics, Indian Constitution,
   English Composition, Chemistry, etc.) unless the JD asks for that subject, and skip a
   course that only repeats a broader one already listed.
-- Exactly ONE line, filled to 80–100% (about 5–8 courses). If it wraps, drop the least
-  relevant course; never shorten names.
+- Optional: add it only when the JD names topics the courses cover (e.g. OOP, operating
+  systems, databases, statistics) or the page has room. Otherwise leave it commented out.
+- When added, it is exactly TWO lines: the second line must be at least half full
+  (ideally 70–100%), about 7–10 courses. If it runs to a 3rd line, drop the least relevant
+  course; if the 2nd line is under half, add the next most relevant course from the bank.
+  Never shorten names.
 - Keep the base file's LaTeX wrapper and `space`; only the course list changes.
 - If the page spills to two pages, comment out the least relevant bullet, not the coursework.
 - Record the chosen courses and why in `changes.md` under "Coursework".
-- not every place relevant coursework is needed "ONLY ADD WHEN IT'S NEEDED" and if the JD doesn't ask for it, don't add it. Only add relevant coursework when it is needed and when the JD asks for it.
 
 Record every change as you go (before, after, why, rule) for Step 8. 
 
@@ -118,7 +128,8 @@ python3 scripts/lint_bullets.py <LINT TARGET printed by build> --pdf
 - Build exit 1 → fix the LaTeX error. Exit 2 → comment out the least relevant bullet.
 - "wraps to 2 lines" → trim: filler → extra context → long names → secondary clause; keep verb, tech, number.
 - Banned opener / -ing verb / pronoun / opener used 3+ times / escaping → fix as stated.
-- Relevant Coursework wraps to 2 lines → drop the least relevant course.
+- Relevant Coursework runs to 3 lines → drop the least relevant course; 2nd line under
+  half full → add the next most relevant course.
 - Missing-number warnings → fix only if my files have the number.
 Never change margins, font size or spacing.
 
