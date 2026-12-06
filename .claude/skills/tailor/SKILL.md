@@ -140,8 +140,27 @@ If none of these show up, move on: don't re-render or second-guess, to save toke
 fixed something, rebuild + lint, then re-render once to confirm (max 2 review rounds). Log
 any fixes in `changes.md` under "Layout fixes".
 
-## Step 7: Re-score
+## Step 7: Re-score + keyword-gap pass (do this automatically, don't ask)
 Same as Step 4 on `$APP/resume.tex` → ATS_AFTER. If it dropped, recheck your edits.
+
+Then close as many gaps as honestly possible, on your own, before writing records:
+1. For each term in `required_missing`, then `preferred_missing`, and for each title word
+   the scorer missed, search ALL of `resumes/` (grep the term + its aliases, case-insensitive,
+   including commented-out lines).
+2. Found in the bank → work it in, in this order of preference:
+   - **Reword an existing bullet** that describes the same real work to use the JD's word
+     (e.g. "local app" → "Prototyped a local app" when it was a prototype; "by automating X"
+     → "via end-to-end automation of X"). Keep the number, keep it one line.
+   - **Swap in a bank bullet** for the same employer/project that contains the term.
+   - **Add it to Technical Skills** (fits the right line, line stays one line; drop a
+     JD-irrelevant item to make room).
+   - **Reorder a project heading's tech list** if the term is already that project's tech.
+3. Not in the bank → leave it as a Gap. Never add a tool, skill or claim to chase points.
+4. Formatting stays locked: same section order, `\vspace`, bullet counts per entry, one
+   page, one line per bullet, no new lines in Skills.
+5. Rebuild + lint (Step 6) and re-score. Repeat at most twice; keep the version with the
+   higher score that is still lint-clean and one page. Log each keyword edit in `changes.md`
+   with "Rule: Step 7 keyword pass".
 
 ## Step 8: Write records
 - `$APP/changes.md`: table `| # | Section | Before | After | Why | Rule |` for every edited
